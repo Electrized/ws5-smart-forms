@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="card">
+    <h1>Create account</h1>
+    <p class="subtitle">Fill in your details to get started.</p>
+
+    <div id="error-summary" class="visually-hidden" role="alert"></div>
+
+    <form id="signupForm" novalidate>
+
+      <!-- Name -->
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" required minlength="2" placeholder="Jane Doe">
+        <p class="error" id="nameError"></p>
+      </div>
+
+      <!-- Email -->
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="jane@example.com">
+        <p class="error" id="emailError"></p>
+      </div>
+
+      <!-- Password -->
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password"
+          required minlength="8"
+          aria-describedby="pwdHelp">
+        <small id="pwdHelp" class="help">8+ chars with upper, lower, number.</small>
+        <p class="error" id="passwordError"></p>
+      </div>
+
+      <!-- Phone -->
+      <div class="field">
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" name="phone" type="tel"
+          pattern="\+?[0-9\s\-]{7,15}"
+          placeholder="+358 40 123 4567">
+        <p class="error" id="phoneError"></p>
+      </div>
+
+      <!-- Company toggle -->
+      <label class="checkbox-row">
+        <input id="companyToggle" type="checkbox"> Register as a company
+      </label>
+
+      <div id="companyFields" hidden>
+        <div class="field">
+          <label for="company">Company name</label>
+          <input id="company" name="company" type="text">
+          <p class="error" id="companyError"></p>
+        </div>
+      </div>
+
+      <!-- Honeypot -->
+      <div class="hp-field" aria-hidden="true">
+        <input id="hp" name="hp" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit" id="submitBtn">Create account</button>
+
+    </form>
+  </div>
+
+  <!-- Feedback popup -->
+  <div id="popup" role="alert" aria-live="polite" hidden>
+    <span id="popupMessage"></span>
+    <button id="popupClose" aria-label="Close">✕</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
